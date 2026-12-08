@@ -921,7 +921,7 @@
       }
     }
 
-    /* Phones: the column is too narrow for justified text (big gaps between words), so align left */
+    /* Phones: justify between whole words and keep each paragraph's last line left-aligned */
     @media (max-width: 600px) {
       .about-grid {
         padding: 28px 22px;
@@ -933,7 +933,8 @@
       }
 
       .about-text p {
-        text-align: left;
+        text-align: justify;
+        text-align-last: left;
       }
 
       .about-text .about-lead {
