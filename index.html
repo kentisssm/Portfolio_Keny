@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keny Ventura | Computer Engineering &amp; Full-Stack Portfolio</title>
+  <title>Keny Ventura | Portfolio</title>
   <meta name="description" content="Keny Ventura — Computer Engineering and Full-Stack Developer from Bulacan, Philippines. Web platforms, REST APIs, embedded systems (ESP32) and cloud deployment." />
   <meta property="og:title" content="Keny Ventura | Computer Engineering &amp; Full-Stack Portfolio" />
   <meta property="og:description" content="Full-stack web, embedded systems and cloud projects by Keny Ventura." />
@@ -1822,13 +1822,30 @@
         padding: 22px 20px;
       }
 
-      /* Hero buttons share the row evenly (or stack on very narrow phones) */
+      /* Keep the hero actions side by side on phones */
       .hero-cta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
 
       .hero-cta .btn {
-        flex: 1 1 200px;
+        width: 100%;
+        min-width: 0;
+        font-size: clamp(0.65rem, 3.2vw, var(--fs-ui));
+      }
+
+      .btn-primary {
+        padding: 0 50px 0 12px;
+      }
+
+      .btn-primary:hover {
+        padding: 0 12px 0 50px;
+      }
+
+      .btn-flood {
+        gap: 6px;
+        padding: 0 10px;
       }
 
       /* Timeline: date goes under the title instead of squeezing beside it */
@@ -1865,6 +1882,28 @@
 
     /* Very small phones (320-380px) */
     @media (max-width: 380px) {
+      .hero-cta {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+        font-size: var(--fs-ui);
+      }
+
+      .btn-primary {
+        padding: 0 64px 0 26px;
+      }
+
+      .btn-primary:hover {
+        padding: 0 26px 0 64px;
+      }
+
+      .btn-flood {
+        gap: 8px;
+        padding: 0 32px;
+      }
+
       .contact-panel {
         padding: 18px;
       }
