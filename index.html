@@ -2050,12 +2050,6 @@
         align-items: center;
         margin: -12px -18px;
         padding: 12px 18px;
-        gap: 0.04em;
-        color: var(--accent);
-        font-size: clamp(0.9rem, 3.8vw, 1.15rem);
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        line-height: 1;
         white-space: nowrap;
         opacity: 0;
         visibility: hidden;
@@ -2064,29 +2058,31 @@
         transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
       }
 
-      .nav-brand-name {
+      .nav-brand-logo {
+        display: grid;
         color: var(--accent);
-        transition: opacity 0.2s ease;
-      }
-
-      .nav-brand.is-switching .nav-brand-name {
-        opacity: 0;
-      }
-
-      .nav-brand-mark {
-        color: var(--text);
-        font-size: 1.8em;
+        font-family: Poppins, Arial, sans-serif;
+        font-size: clamp(1.25rem, 5vw, 1.5rem);
         font-weight: 800;
-        line-height: 1;
-        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        letter-spacing: -0.04em;
+        line-height: 0.98;
       }
 
-      .nav-brand.is-swapping .nav-brand-mark:first-child {
-        transform: translateX(var(--brand-swap-distance, 0px));
+      .nav-brand-logo-top {
+        display: flex;
+        align-items: center;
+        gap: 0.18em;
+        white-space: nowrap;
       }
 
-      .nav-brand.is-swapping .nav-brand-mark:last-child {
-        transform: translateX(calc(0px - var(--brand-swap-distance, 0px)));
+      .nav-brand-code {
+        color: var(--success);
+        font-size: 1.15em;
+        letter-spacing: -0.08em;
+      }
+
+      .nav-brand-logo-bottom {
+        display: block;
       }
 
       header.show-brand .nav-brand {
@@ -2103,6 +2099,11 @@
 
       .menu-toggle {
         display: none;
+      }
+
+      .nav-brand:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
       }
 
       .nav-links {
@@ -2318,7 +2319,7 @@
   <!-- Header -->
   <header>
     <nav class="container nav" aria-label="Primary">
-      <a class="nav-brand" href="#home" aria-label="Keny Ventura home"><span class="nav-brand-mark" aria-hidden="true">&lt;</span><span class="nav-brand-name">Keny Ventura</span><span class="nav-brand-mark" aria-hidden="true">&gt;</span></a>
+      <a class="nav-brand" href="#home" aria-label="Keny Ventura home"><span class="nav-brand-logo" aria-hidden="true"><span class="nav-brand-logo-top"><span>Keny</span><span class="nav-brand-code">&lt;/&gt;</span></span><span class="nav-brand-logo-bottom">Ventura</span></span></a>
       <ul class="nav-links" id="navLinks">
         <li class="nav-home"><a href="#home"><span>Home</span></a></li>
         <li><a href="#about"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a></li>
@@ -2648,7 +2649,6 @@
             <span class="tag">Leadership</span>
             <span class="tag">Communication</span>
             <span class="tag">Event Planning</span>
-            </p>
           </div>
         </article>
       </div>
@@ -3334,87 +3334,6 @@
     onScroll();
 
     const brandLink = document.querySelector(".nav-brand");
-    const brandMarks = brandLink.querySelectorAll(".nav-brand-mark");
-    let brandSwapTimer = 0;
-    let brandPointerInside = false;
-    let brandKeyboardFocused = false;
-
-    function syncBrandMarkText() {
-      const swapped = brandLink.classList.contains("is-swapping");
-      brandMarks[0].textContent = swapped ? ">" : "<";
-      brandMarks[1].textContent = swapped ? "<" : ">";
-    }
-
-    function finishBrandSwap() {
-      clearTimeout(brandSwapTimer);
-      syncBrandMarkText();
-      brandLink.classList.remove("is-switching");
-    }
-
-    function settleBrandSwap() {
-      clearTimeout(brandSwapTimer);
-      if (reduceMotion) {
-        finishBrandSwap();
-      } else {
-        brandSwapTimer = setTimeout(finishBrandSwap, 750);
-      }
-    }
-
-    function updateBrandSwapDistance() {
-      if (!brandLink.getClientRects().length) return;
-      const distance = brandMarks[1].offsetLeft - brandMarks[0].offsetLeft;
-      const value = `${distance}px`;
-      if (brandLink.style.getPropertyValue("--brand-swap-distance") === value) return;
-      brandLink.style.setProperty("--brand-swap-distance", value);
-      if (brandLink.classList.contains("is-swapping")) {
-        brandLink.classList.add("is-switching");
-        settleBrandSwap();
-      }
-    }
-
-    function updateBrandSwapState() {
-      updateBrandSwapDistance();
-      const swapping = brandPointerInside || brandKeyboardFocused;
-      if (swapping === brandLink.classList.contains("is-swapping")) return;
-      brandLink.classList.toggle("is-swapping", swapping);
-      brandLink.classList.add("is-switching");
-      settleBrandSwap();
-    }
-
-    function updateBrandPointerState(event) {
-      const rect = brandLink.getBoundingClientRect();
-      const pointerInside = brandLink.getClientRects().length > 0 &&
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
-      if (pointerInside === brandPointerInside) return;
-      brandPointerInside = pointerInside;
-      updateBrandSwapState();
-    }
-
-    updateBrandSwapDistance();
-    window.addEventListener("resize", updateBrandSwapDistance);
-    document.fonts.ready.then(updateBrandSwapDistance);
-    brandLink.addEventListener("pointerenter", updateBrandPointerState);
-    document.addEventListener("pointermove", updateBrandPointerState, { passive: true });
-    window.addEventListener("blur", () => {
-      brandPointerInside = false;
-      updateBrandSwapState();
-    });
-    brandLink.addEventListener("focusin", () => {
-      brandKeyboardFocused = brandLink.matches(":focus-visible");
-      updateBrandSwapState();
-    });
-    brandLink.addEventListener("focusout", () => {
-      brandKeyboardFocused = false;
-      updateBrandSwapState();
-    });
-    brandLink.addEventListener("transitionend", (event) => {
-      if (event.target !== brandMarks[0] || event.propertyName !== "transform") return;
-      finishBrandSwap();
-    });
-
     brandLink.addEventListener("click", (event) => {
       event.preventDefault();
       if (location.hash !== brandLink.hash) history.pushState(null, "", brandLink.hash);
