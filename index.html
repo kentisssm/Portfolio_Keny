@@ -580,11 +580,13 @@
     .hero-status {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       margin-left: 10px;
-      padding-left: 22px;
-      border-left: 1px solid var(--border);
-      color: var(--muted);
+      padding: 9px 18px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--text);
       font-size: var(--fs-small);
       font-weight: 500;
     }
@@ -730,9 +732,8 @@
 
       .hero-status {
         margin-left: 0;
-        padding-left: 0;
-        border-left: none;
-        width: 100%;
+        width: fit-content;
+        max-width: 100%;
         justify-content: center;
         text-align: center;
       }
