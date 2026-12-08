@@ -180,6 +180,10 @@
       transition: color var(--transition);
     }
 
+    .nav-icon {
+      display: none;
+    }
+
     .nav-links a:hover {
       color: var(--accent);
     }
@@ -1712,6 +1716,10 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
+      .skill-card h3 {
+        min-width: 0;
+      }
+
       .nav-links {
         display: none;
         position: absolute;
@@ -1950,6 +1958,95 @@
       transform: scaleX(1);
     }
 
+    @media (max-width: 600px) {
+      body {
+        padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      }
+
+      header {
+        backdrop-filter: none;
+      }
+
+      .nav-actions {
+        justify-content: flex-end;
+      }
+
+      .theme-switch {
+        order: 0;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-links {
+        display: flex;
+        position: fixed;
+        top: auto;
+        left: 50%;
+        right: auto;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        width: calc(100% - 12px);
+        max-width: 520px;
+        height: 68px;
+        margin: 0;
+        padding: 5px 2px;
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 0;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+        backdrop-filter: blur(14px);
+        transform: translateX(-50%);
+        z-index: 1100;
+      }
+
+      .nav-links li {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      .nav-links a {
+        height: 100%;
+        min-height: 0;
+        padding: 4px 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: clamp(8px, 2.5vw, 10px);
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+
+      .nav-links .nav-icon {
+        display: block;
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--accent);
+        background: transparent;
+      }
+
+      .nav-links a::after {
+        display: block;
+        left: 22%;
+        right: 22%;
+        bottom: 0;
+        height: 3px;
+        border-radius: 3px;
+      }
+    }
+
     /* Content slides in every time it enters the screen, and fades out when it leaves.
        Uses the separate `translate` property so card hover effects (`transform`) keep working. */
     .js .reveal {
@@ -2056,6 +2153,12 @@
       background: var(--accent-hover);
     }
 
+    @media (max-width: 600px) {
+      .to-top {
+        bottom: calc(90px + env(safe-area-inset-bottom));
+      }
+    }
+
     [data-theme="light"] .to-top {
       color: #ffffff;
     }
@@ -2085,12 +2188,12 @@
   <header>
     <nav class="container nav" aria-label="Primary">
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Credentials</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#home"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg><span>Home</span></a></li>
+        <li><a href="#about"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a></li>
+        <li><a href="#skills"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg><span>Skills</span></a></li>
+        <li><a href="#projects"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Projects</span></a></li>
+        <li><a href="#experience"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-1 8 5-2 5 2-1-8"/></svg><span>Credentials</span></a></li>
+        <li><a href="#contact"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a></li>
       </ul>
       <div class="nav-actions">
         <button class="theme-switch" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
@@ -2967,8 +3070,12 @@
       const GAP = 24;
       const layout = () => {
         const cards = [...grid.querySelectorAll(".skill-card")];
+        cards.forEach((card) => {
+          card.style.removeProperty("grid-column");
+          card.style.removeProperty("grid-row");
+        });
+        const cols = getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
         grid.classList.add("masonry");
-        const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
         const heights = new Array(cols).fill(0);
         cards.forEach((c) => {
           const col = heights.indexOf(Math.min(...heights));
