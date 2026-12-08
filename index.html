@@ -1832,6 +1832,22 @@
         justify-content: center;
       }
 
+      .contact-intro p {
+        text-align: justify;
+        text-justify: inter-word;
+        text-align-last: left;
+        hyphens: none;
+      }
+
+      .contact-badge {
+        display: flex;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        justify-content: center;
+        text-align: center;
+      }
+
       /* Keep the hero actions side by side on phones */
       .hero-cta {
         display: grid;
@@ -1869,6 +1885,11 @@
     /* Phones: project filters become one row of chips you can swipe sideways
        (only this row scrolls, never the page) */
     @media (max-width: 600px) {
+      .section-header {
+        justify-content: center;
+        text-align: center;
+      }
+
       .section-header .filter-bar {
         width: 100%;
         padding: 2px 0 6px;
