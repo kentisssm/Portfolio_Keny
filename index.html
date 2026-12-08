@@ -173,6 +173,10 @@
       list-style: none;
     }
 
+    .nav-brand {
+      display: none;
+    }
+
     .nav-links a {
       font-size: var(--fs-ui);
       color: var(--muted);
@@ -927,8 +931,8 @@
       }
     }
 
-    /* Phones: justify between whole words and keep each paragraph's last line left-aligned */
-    @media (max-width: 600px) {
+    /* Mobile: justify between whole words and keep each paragraph's last line left-aligned */
+    @media (max-width: 820px) {
       .about-grid {
         padding: 28px 22px;
       }
@@ -1420,7 +1424,7 @@
       box-shadow: 0 0 0 6px var(--accent-soft), 0 0 14px rgba(2, 132, 199, 0.45);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 820px) {
       .timeline {
         --line-x: 9px;
         --dot: 16px;
@@ -1453,7 +1457,7 @@
     }
 
     /* On narrow screens, stack the date under the title */
-    @media (max-width: 480px) {
+    @media (max-width: 820px) {
       .timeline-meta {
         flex-direction: column;
         gap: 2px;
@@ -1653,7 +1657,7 @@
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 820px) {
       .contact-panel {
         padding: 22px;
       }
@@ -1796,16 +1800,8 @@
 
     /* ===================== Responsive refinements ===================== */
 
-    /* Tablets (601-820px): two columns for Skills and Portfolio instead of one wide column */
-    @media (min-width: 601px) and (max-width: 820px) {
-      .skills-grid,
-      .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    /* Phones */
-    @media (max-width: 600px) {
+    /* Mobile */
+    @media (max-width: 820px) {
       .container {
         width: calc(100% - 32px); /* steady 16px side margins */
       }
@@ -1882,9 +1878,9 @@
       }
     }
 
-    /* Phones: project filters become one row of chips you can swipe sideways
+    /* Mobile: project filters become one row of chips you can swipe sideways
        (only this row scrolls, never the page) */
-    @media (max-width: 600px) {
+    @media (max-width: 820px) {
       .section-header {
         justify-content: center;
         text-align: center;
@@ -2028,7 +2024,7 @@
       transform: scaleX(1);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 820px) {
       body {
         padding-bottom: calc(88px + env(safe-area-inset-bottom));
       }
@@ -2038,7 +2034,47 @@
       }
 
       .nav-actions {
+        grid-column: 3;
+        justify-self: end;
         justify-content: flex-end;
+      }
+
+      .nav-brand {
+        display: inline-flex;
+        grid-column: 1;
+        justify-self: start;
+        align-items: center;
+        gap: 0.04em;
+        color: var(--accent);
+        font-size: clamp(0.9rem, 3.8vw, 1.15rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-4px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+      }
+
+      .nav-brand-name {
+        color: var(--accent);
+      }
+
+      .nav-brand-mark {
+        color: var(--text);
+        font-size: 1.12em;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      header.show-brand .nav-brand {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
       }
 
       .theme-switch {
@@ -2223,7 +2259,7 @@
       background: var(--accent-hover);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 820px) {
       .to-top {
         bottom: calc(90px + env(safe-area-inset-bottom));
       }
@@ -2257,6 +2293,7 @@
   <!-- Header -->
   <header>
     <nav class="container nav" aria-label="Primary">
+      <a class="nav-brand" href="#home" aria-label="Keny Ventura home"><span class="nav-brand-mark" aria-hidden="true">&lt;</span><span class="nav-brand-name">Keny Ventura</span><span class="nav-brand-mark" aria-hidden="true">/&gt;</span></a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#home"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg><span>Home</span></a></li>
         <li><a href="#about"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a></li>
@@ -3231,6 +3268,7 @@
     const progress = document.getElementById("scrollProgress");
     const toTop = document.getElementById("toTop");
     const hero = document.querySelector(".hero");
+    const heroName = hero.querySelector("h1");
     const heroContent = document.querySelector(".hero-content");
     const heroPhotoBox = document.querySelector(".hero-photo");
     const wideScreen = window.matchMedia("(min-width: 821px)");
@@ -3242,6 +3280,7 @@
 
       progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
       header.classList.toggle("scrolled", y > 10);
+      header.classList.toggle("show-brand", heroName.getBoundingClientRect().bottom <= header.offsetHeight);
       toTop.classList.toggle("show", y > window.innerHeight * 0.8);
 
       // Parallax: name drifts down and fades, photo moves slower than the page
