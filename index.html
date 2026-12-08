@@ -733,6 +733,8 @@
         padding-left: 0;
         border-left: none;
         width: 100%;
+        justify-content: center;
+        text-align: center;
       }
 
       /* On phones the photo sits under the text in a square area */
@@ -1822,6 +1824,14 @@
         padding: 22px 20px;
       }
 
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-social {
+        justify-content: center;
+      }
+
       /* Keep the hero actions side by side on phones */
       .hero-cta {
         display: grid;
@@ -2282,7 +2292,7 @@
             - transparent background (e.g. images/profile.png)  -> cut-out over a blue glow
             - photo with a background (e.g. images/profile-bg.jpg) -> fills the right side, edges fade into the page
           Any size or shape works (square, tall 2000×3000, wide): it's scaled to fit the first screen.
-          data-shift="-5" nudges a cut-out 5% left so the face is centred; change it or delete it for another photo.
+          data-shift="-5" nudges a cut-out 5% left on larger screens; mobile stays centred.
           Use a relative path (images/...), not C:\..., so it works once the site is online.
         -->
         <img id="heroPhoto" src="NoBG.png" data-shift="-5" alt="Portrait of Keny Ventura" />
@@ -2923,8 +2933,11 @@
         const w = Math.min(fullW, bw);
         img.style.width = `${w}px`;
         img.style.height = `${Math.floor(nh * scale)}px`;
-        // Optional nudge so the face is centred: data-shift="-5" moves the photo 5% of its width left
-        const shiftPx = (fullW * (parseFloat(img.dataset.shift) || 0)) / 100;
+        // Keep the mobile photo centered; use data-shift only on larger screens.
+        const shiftPercent = window.matchMedia("(max-width: 820px)").matches
+          ? 0
+          : (parseFloat(img.dataset.shift) || 0);
+        const shiftPx = (fullW * shiftPercent) / 100;
         const overflow = fullW - w;
         if (overflow > 0) {
           // Photo is trimmed: nudge by choosing which part of it shows
