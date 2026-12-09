@@ -1,0 +1,3349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keny Ventura | Portfolio</title>
+  <meta name="description" content="Keny Ventura — Computer Engineering and Full-Stack Developer from Bulacan, Philippines. Web platforms, REST APIs, embedded systems (ESP32) and cloud deployment." />
+  <meta property="og:title" content="Keny Ventura | Computer Engineering &amp; Full-Stack Portfolio" />
+  <meta property="og:description" content="Full-stack web, embedded systems and cloud projects by Keny Ventura." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b1120" />
+  <script>
+    // Apply saved / system theme before first paint to avoid a flash of the wrong theme
+    (function () {
+      var theme = "dark";
+      try {
+        theme = localStorage.getItem("theme") ||
+          (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+      // Scroll animations only apply when JavaScript runs, so content is never stuck hidden
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-alt: #111827;
+      --card: #162033;
+      --border: #24324d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --success: #10b981;
+      --shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+      --radius: 14px;
+      --transition: 0.25s ease;
+
+      /* Type scale: every text on the page uses one of these sizes.
+         Change a value here and every place that uses it follows. */
+      --fs-xs: 0.75rem;       /* 12px - tiny badges and counters */
+      --fs-label: 0.8125rem;  /* 13px - small uppercase labels, dates, tags */
+      --fs-small: 0.875rem;   /* 14px - secondary text, small buttons, footer */
+      --fs-ui: 0.9375rem;     /* 15px - menu, buttons, card descriptions */
+      --fs-body: 1.0625rem;   /* 17px - main reading text */
+      --fs-lead: 1.1875rem;   /* 19px - intro paragraphs */
+      --fs-card: 1.125rem;    /* 18px - card titles */
+      --fs-subhead: clamp(1.2rem, 1.5vw, 1.4rem);     /* 19-22px - category titles (always above card titles) */
+      --fs-heading: clamp(1.75rem, 2.6vw, 2.5rem);    /* 28-40px - headings inside a section */
+      --fs-section: clamp(2rem, 3.4vw, 3rem);         /* 32-48px - section titles (ABOUT, SKILLS...) */
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-alt: #ffffff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Keep section headings visible below the sticky header when jumping via nav links */
+    section[id] {
+      scroll-margin-top: 74px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 2000;
+      background: var(--accent);
+      color: #0b1120;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: top var(--transition);
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    button, input, textarea, select {
+      font-family: "Poppins", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Expanded Widescreen Container for PC Monitors */
+    .container {
+      width: 92%;
+      max-width: 1760px;
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Three columns: empty | links (centered on the page) | theme & menu buttons */
+    .nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 74px;
+    }
+
+    .nav-links {
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-brand {
+      display: none;
+    }
+
+    .nav-links a {
+      font-size: var(--fs-ui);
+      color: var(--muted);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .nav-icon {
+      display: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      grid-column: 3;
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Theme switch: a pill with a white knob that slides.
+       Dark theme: knob (moon) on the left, "Dark" on the right. Light theme: knob (sun) slides right, "Light" on the left. */
+    .theme-switch {
+      --knob: 34px;
+      --pad: 4px;
+      position: relative;
+      width: 104px;
+      height: calc(var(--knob) + var(--pad) * 2);
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0b1120;
+      font: inherit;
+      font-size: var(--fs-small);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px -6px rgba(56, 189, 248, 0.6);
+      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    [data-theme="light"] .theme-switch {
+      color: #fff;
+      box-shadow: 0 6px 18px -6px rgba(2, 132, 199, 0.55);
+    }
+
+    .theme-switch:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-switch:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .theme-switch-knob {
+      position: absolute;
+      top: var(--pad);
+      left: var(--pad);
+      width: var(--knob);
+      height: var(--knob);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.35s cubic-bezier(0.4, 0.1, 0.2, 1.2);
+    }
+
+    /* Light theme: knob slides to the right end */
+    [data-theme="light"] .theme-switch-knob {
+      transform: translateX(calc(104px - var(--knob) - var(--pad) * 2));
+    }
+
+    .theme-switch-knob svg {
+      grid-area: 1 / 1;
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      transition: opacity 0.25s ease, transform 0.35s ease;
+    }
+
+    .theme-switch:hover .theme-switch-knob svg {
+      transform: rotate(-20deg);
+    }
+
+    /* Show the moon in dark theme, the sun in light theme */
+    .ico-sun,
+    [data-theme="light"] .ico-moon {
+      opacity: 0;
+    }
+
+    [data-theme="light"] .ico-sun {
+      opacity: 1;
+    }
+
+    /* Label sits in the space beside the knob */
+    .theme-switch-label {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-items: center;
+    }
+
+    .theme-switch-label span {
+      grid-area: 1 / 1;
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+
+    .lbl-dark {
+      padding-left: calc(var(--knob) + var(--pad));
+    }
+
+    .lbl-light {
+      padding-right: calc(var(--knob) + var(--pad));
+      opacity: 0;
+    }
+
+    [data-theme="light"] .lbl-dark {
+      opacity: 0;
+    }
+
+    [data-theme="light"] .lbl-light {
+      opacity: 1;
+    }
+
+    /* Buttons */
+    /* Pill buttons (same behaviour as the buttons on agoradatadriven.com)
+
+       .btn-primary  "Explore Projects": filled pill with a white circle + arrow on the right.
+                     Hover: the circle slides to the left end and the arrow turns, the text shifts right.
+       .btn-flood    "View Experience": light pill with a small dot before the text.
+                     Hover: the dot grows until it floods the whole button with colour,
+                     and the text is replaced by the same text + an arrow sliding in. */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 54px;
+      border-radius: 999px;
+      overflow: hidden;
+      font-weight: 600;
+      font-size: var(--fs-ui);
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      isolation: isolate;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .btn-arrow {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ---- Filled button with sliding circle ---- */
+    .btn-primary {
+      padding: 0 64px 0 26px;
+      background: var(--accent);
+      color: #0b1120;
+      box-shadow: 0 4px 14px -4px rgba(56, 189, 248, 0.5);
+      transition: all 0.5s cubic-bezier(0, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] .btn-primary {
+      color: #ffffff;
+      box-shadow: 0 4px 14px -4px rgba(2, 132, 199, 0.5);
+    }
+
+    .btn-primary:hover {
+      padding: 0 26px 0 64px;
+      background: var(--accent-hover);
+      box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.6);
+    }
+
+    [data-theme="light"] .btn-primary:hover {
+      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.6);
+    }
+
+    .btn-knob {
+      position: absolute;
+      top: 50%;
+      right: 4px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--accent-hover);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+      transform: translateY(-50%);
+      transition: all 0.5s cubic-bezier(0, 0, 0.2, 1);
+    }
+
+    .btn-primary:hover .btn-knob {
+      right: calc(100% - 48px);
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    /* ---- Light button whose dot floods it with colour ---- */
+    .btn-flood {
+      gap: 8px;
+      padding: 0 32px;
+      background: var(--card);
+      color: var(--text);
+      border-color: rgba(56, 189, 248, 0.24);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 24px -14px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.4s, box-shadow 0.4s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] .btn-flood {
+      background: #ffffff;
+      border-color: rgba(2, 132, 199, 0.2);
+      box-shadow: 0 1px 2px rgba(18, 18, 18, 0.04), 0 10px 24px -14px rgba(18, 18, 18, 0.12);
+    }
+
+    .btn-flood:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-dot {
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-flood:hover .btn-dot {
+      transform: scale(75); /* big enough to cover the whole button */
+    }
+
+    .btn-label {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+    }
+
+    .btn-flood:hover .btn-label {
+      transform: translateX(80px);
+      opacity: 0;
+    }
+
+    /* Same text + arrow, waiting off to the left; slides in on top of the colour */
+    .btn-reveal {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #0b1120;
+      opacity: 0;
+      transform: translateX(-64px);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+    }
+
+    [data-theme="light"] .btn-reveal {
+      color: #ffffff;
+    }
+
+    .btn-flood:hover .btn-reveal {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    /* Hero - big name on the left, large photo blending in on the right */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 74px);
+      padding: 40px 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 40px;
+    }
+
+    .hero-eyebrow {
+      display: block;
+      color: var(--accent);
+      font-size: clamp(0.95rem, 1.15vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.9em;
+    }
+
+    /* Name grows with the screen so it fills the left half on wide monitors */
+    .hero h1 {
+      font-size: clamp(3.4rem, 9vw, 12rem);
+      font-weight: 800;
+      /* 1.05 leaves a clear gap between the "y" tail (Keny) and the "t" (Ventura); below ~1.0 they touch */
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.22em;
+    }
+
+    .hero-tagline {
+      color: var(--muted);
+      font-size: clamp(0.82rem, 0.95vw, 1.1rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      max-width: 52em;
+      margin-bottom: 2.6em;
+    }
+
+    @media (min-width: 1600px) {
+      .hero .btn {
+        font-size: 1.05rem;
+      }
+
+      .social-link {
+        width: 48px;
+        height: 48px;
+      }
+
+      .hero-status {
+        font-size: var(--fs-ui);
+      }
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .hero-social {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .social-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 10px;
+      padding: 9px 18px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: var(--fs-small);
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    /* Hero Photo: fills the right half of the first screen. Any picture size or shape
+       (square, tall 2:3, wide) is scaled by the script to fit inside it, sitting on the bottom edge. */
+    .hero-photo {
+      position: relative;
+      align-self: stretch;
+      width: 100%;
+      min-height: 420px;
+    }
+
+    /* Soft glow behind the photo */
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 10% 0 0 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(56, 189, 248, 0.22), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-photo img {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0 auto;
+      display: block;
+      /* The script sets the exact width/height; these keep it inside the area if the script can't run */
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover; /* when the script trims the sides, the photo is cropped, not squashed */
+      object-position: 50% 100%;
+      /* Fade out the bottom, left and right edges so it blends into the background,
+         and soften the top in case the picture is cut off flat there (e.g. hair touching the top) */
+      /* (fully transparent for the first 2% so no hard 1px edge shows) */
+      -webkit-mask-image:
+        linear-gradient(to top, transparent 2%, #000 22%),
+        linear-gradient(to bottom, transparent 0%, #000 7%),
+        linear-gradient(to right, transparent 2%, #000 16%),
+        linear-gradient(to left, transparent 2%, #000 16%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to top, transparent 2%, #000 22%),
+        linear-gradient(to bottom, transparent 0%, #000 7%),
+        linear-gradient(to right, transparent 2%, #000 16%),
+        linear-gradient(to left, transparent 2%, #000 16%);
+      mask-composite: intersect;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Light theme: fading into a near-white page makes dark clothes look milky/washed out.
+       Use a deeper glow behind the photo and shorter fades so less of the picture turns white. */
+    [data-theme="light"] .hero-photo::before {
+      background: radial-gradient(ellipse at 50% 55%, rgba(2, 132, 199, 0.2), rgba(2, 132, 199, 0.06) 45%, transparent 68%);
+    }
+
+    [data-theme="light"] .hero-photo.no-bg img {
+      -webkit-mask-image:
+        linear-gradient(to top, transparent 1%, #000 12%),
+        linear-gradient(to bottom, transparent 0%, #000 5%),
+        linear-gradient(to right, transparent 1%, #000 8%),
+        linear-gradient(to left, transparent 1%, #000 8%);
+      mask-image:
+        linear-gradient(to top, transparent 1%, #000 12%),
+        linear-gradient(to bottom, transparent 0%, #000 5%),
+        linear-gradient(to right, transparent 1%, #000 8%),
+        linear-gradient(to left, transparent 1%, #000 8%);
+    }
+
+    /* Hide the photo for a split second until the script has checked whether it has a background */
+    .hero-photo:not(.has-bg):not(.no-bg) img {
+      opacity: 0;
+    }
+
+    /* No photo found: show the alt text in the photo's place (same space, so nothing jumps) */
+    .hero-photo.no-photo {
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-photo.no-photo img {
+      display: none;
+    }
+
+    .hero-photo-alt {
+      position: relative;
+      padding: 24px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.3vw, 1.3rem);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Photo WITH its own background: fill the whole right side, fade the edges into the page */
+
+    .hero-photo.has-bg::before {
+      display: none;
+    }
+
+    .hero-photo.has-bg img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: cover;
+      object-position: center 25%;
+      -webkit-mask-image:
+        linear-gradient(to top, transparent 2%, #000 25%),
+        linear-gradient(to bottom, transparent 0%, #000 12%),
+        linear-gradient(to right, transparent 2%, #000 30%),
+        linear-gradient(to left, transparent 2%, #000 12%);
+      mask-image:
+        linear-gradient(to top, transparent 2%, #000 25%),
+        linear-gradient(to bottom, transparent 0%, #000 12%),
+        linear-gradient(to right, transparent 2%, #000 30%),
+        linear-gradient(to left, transparent 2%, #000 12%);
+    }
+
+    @media (max-width: 820px) {
+      .hero-photo.has-bg {
+        aspect-ratio: 4 / 5;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        min-height: 0;
+        padding-top: 56px;
+        gap: 8px;
+      }
+
+      .hero-status {
+        margin-left: 0;
+        width: fit-content;
+        max-width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* On phones the photo sits under the text in a square area */
+      .hero-photo {
+        justify-self: center;
+        max-width: 440px;
+        aspect-ratio: 1;
+        min-height: 0;
+      }
+    }
+
+    /* Sections */
+    section {
+      padding: 88px 0;
+      border-top: 1px solid rgba(36, 50, 77, 0.35);
+    }
+
+    .hero {
+      border-top: none;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Section heading: numbered uppercase label, e.g. "04. CREDENTIALS" */
+    .section-tag {
+      color: var(--accent);
+      font-size: var(--fs-section);
+      font-weight: 800;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    /* About - one panel: story on the left, quick facts on the right */
+    .about-grid {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+      gap: 48px;
+      padding: 44px 48px;
+      background:
+        radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 45%),
+        var(--card);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Accent bar down the left edge */
+    .about-grid::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 44px;
+      bottom: 44px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: var(--fs-body);
+      line-height: 1.8;
+      /* Justified like Google Docs: whole words only, spacing stretched between words, last line left */
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: none;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* First paragraph: slightly bigger and brighter */
+    .about-text .about-lead {
+      font-size: var(--fs-lead);
+      color: var(--text);
+      opacity: 0.92;
+      margin-bottom: 22px;
+    }
+
+    /* Highlighted words */
+    .about-text strong {
+      color: var(--text);
+      font-weight: 600;
+      background: linear-gradient(transparent 62%, var(--accent-soft) 62%);
+      padding: 0 2px;
+    }
+
+    .about-text .about-lead strong {
+      color: var(--accent);
+    }
+
+    /* Quick facts list, separated by thin lines */
+    .about-facts {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 48px;
+      border-left: 1px solid var(--border);
+    }
+
+    @media (min-width: 1101px) {
+      .about-facts li {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+    }
+
+    .about-facts li {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+    }
+
+    .about-facts li + li {
+      border-top: 1px dashed var(--border);
+    }
+
+    .fact-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .about-facts li:hover .fact-icon {
+      transform: rotate(-6deg) scale(1.06);
+      border-color: var(--accent);
+    }
+
+    .fact-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .fact-title {
+      display: block;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .fact-sub {
+      display: block;
+      color: var(--muted);
+      font-size: var(--fs-small);
+      margin-top: 2px;
+    }
+
+    /* Tablets: facts move under the text in 2 columns */
+    @media (max-width: 1100px) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .about-facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 28px;
+        padding-left: 0;
+        padding-top: 12px;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .about-facts li + li {
+        border-top: none;
+      }
+    }
+
+    /* Mobile: justify between whole words and keep each paragraph's last line left-aligned */
+    @media (max-width: 820px) {
+      .about-grid {
+        padding: 28px 22px;
+      }
+
+      .about-grid::before {
+        top: 28px;
+        bottom: 28px;
+      }
+
+      .about-text p {
+        text-align: justify;
+        text-align-last: left;
+      }
+
+      .about-text .about-lead {
+        font-size: var(--fs-body);
+      }
+
+      .about-facts {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-facts li {
+        padding: 12px 0;
+      }
+    }
+
+    /* Skills - 3 columns on PC: 3 cards on top, then Leadership (wide) + Languages */
+    /* Masonry: every card keeps its own height and the next card slides up into the
+       shortest column, so adding/removing skills or whole cards never leaves gaps.
+       The script sets each card's row span (1 row = 1px); without it, cards just align to the top. */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-flow: row dense;
+      align-items: start;
+      gap: 24px;
+    }
+
+    .skills-grid.masonry {
+      grid-auto-rows: 1px;
+      row-gap: 0;
+    }
+
+    /* Skill cards use the site accent colour: --c (colour) and --c-rgb (for see-through tints) */
+    .skill-card { --c: var(--accent); --c-rgb: 56, 189, 248; }      /* #38bdf8 */
+    [data-theme="light"] .skill-card { --c-rgb: 2, 132, 199; }       /* #0284c7 */
+
+    .skill-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(var(--c-rgb), 0.13), transparent 55%),
+        var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 28px 28px;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    /* Coloured bar along the top edge */
+    .skill-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--c), rgba(var(--c-rgb), 0.15));
+      z-index: -1;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(var(--c-rgb), 0.55);
+      box-shadow: var(--shadow), 0 18px 40px -18px rgba(var(--c-rgb), 0.55);
+    }
+
+    .skill-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .skill-icon {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(var(--c-rgb), 0.28), rgba(var(--c-rgb), 0.08));
+      border: 1px solid rgba(var(--c-rgb), 0.35);
+      color: var(--c);
+      transition: transform var(--transition);
+    }
+
+    .skill-card:hover .skill-icon {
+      transform: rotate(-6deg) scale(1.06);
+    }
+
+    .skill-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    /* "9 skills" pill in the top-right corner (filled in by the script) */
+    .skill-count {
+      margin-left: auto;
+      flex-shrink: 0;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(var(--c-rgb), 0.12);
+      color: var(--c);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .skill-count:empty {
+      display: none;
+    }
+
+    .skill-card h3 {
+      font-size: var(--fs-card);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .skill-group + .skill-group {
+      margin-top: 18px;
+    }
+
+    .skill-group h4 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    /* Small coloured marker before each subgroup title */
+    .skill-group h4::before {
+      content: "";
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--c);
+    }
+
+    .skill-card .tag {
+      background: rgba(var(--c-rgb), 0.1);
+      border: 1px solid rgba(var(--c-rgb), 0.28);
+      color: var(--c);
+      border-radius: 999px;
+      padding: 6px 13px;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .skill-card .tag:hover {
+      transform: translateY(-2px);
+      background: rgba(var(--c-rgb), 0.2);
+      border-color: rgba(var(--c-rgb), 0.6);
+    }
+
+    /* Languages: name, level and a 5-bar meter per row */
+    .lang-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .lang-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(var(--c-rgb), 0.06);
+      border: 1px solid rgba(var(--c-rgb), 0.18);
+    }
+
+    .lang-name {
+      font-weight: 600;
+    }
+
+    .lang-level {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--c);
+    }
+
+    .lang-meter {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .lang-meter i {
+      height: 5px;
+      border-radius: 3px;
+      background: rgba(var(--c-rgb), 0.15);
+    }
+
+    .lang-meter.lvl-1 i:nth-child(-n + 1),
+    .lang-meter.lvl-2 i:nth-child(-n + 2),
+    .lang-meter.lvl-3 i:nth-child(-n + 3),
+    .lang-meter.lvl-4 i:nth-child(-n + 4),
+    .lang-meter.lvl-5 i {
+      background: var(--c);
+    }
+
+    .cert-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--success);
+      font-size: var(--fs-xs);
+      letter-spacing: 0.5px;
+      text-transform: none;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: var(--fs-label);
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+    }
+
+    /* Projects - 3 Columns on PC */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: var(--fs-small);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    [data-theme="light"] .filter-btn.active,
+    [data-theme="light"] .filter-btn:hover {
+      color: #ffffff;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      /* Cards in the same row share row lines (subgrid), so the type/links, titles, descriptions
+         and tags all start at the same height even when one title wraps to two lines */
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    /* Let the card's inner wrapper's children (type row, title, description) sit directly on the shared rows */
+    .project-card > div:first-child {
+      display: contents;
+    }
+
+    .project-card > .tags {
+      align-self: end;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .project-type {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.8px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 14px;
+      color: var(--muted);
+      font-size: var(--fs-small);
+      font-weight: 600;
+    }
+
+    .project-links a:hover {
+      color: var(--accent);
+    }
+
+    .project-card h3 {
+      font-size: var(--fs-card);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: var(--fs-ui);
+      margin-bottom: 22px;
+    }
+
+    /* Experience & Education - Side-by-Side Widescreen Columns */
+    .career-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .column-title {
+      font-size: var(--fs-subhead);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Icon tile before each Credentials category title (same style as the About quick facts) */
+    .column-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .column-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Timeline: glowing line on the left (centre at x = 12px), ring dots sitting exactly on it,
+       and a short connector from each dot to its card */
+    .timeline {
+      --line-x: 12px;   /* centre of the line */
+      --dot: 18px;      /* dot size */
+      --gutter: 44px;   /* space between the line area and the cards */
+      position: relative;
+      padding-left: var(--gutter);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--line-x) - 1px);
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, var(--accent), rgba(56, 189, 248, 0.35) 35%, var(--border) 75%, transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .timeline-item:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-3px); /* lift up (not sideways) so the dot stays on the line */
+      box-shadow: var(--shadow), 0 14px 32px -18px rgba(56, 189, 248, 0.5);
+    }
+
+    /* The dot: a ring with a small centre, on the line, level with the card title */
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--line-x) - var(--gutter) - var(--dot) / 2);
+      top: 29px;
+      width: var(--dot);
+      height: var(--dot);
+      box-sizing: border-box;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: radial-gradient(circle, var(--accent) 0 3px, var(--bg) 3.5px);
+      box-shadow: 0 0 0 5px var(--accent-soft);
+      z-index: 1;
+      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    /* Connector from the dot to the card */
+    .timeline-item::after {
+      content: "";
+      position: absolute;
+      left: calc(var(--line-x) - var(--gutter) + var(--dot) / 2);
+      width: calc(var(--gutter) - var(--line-x) - var(--dot) / 2);
+      top: calc(29px + var(--dot) / 2 - 1px);
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--border));
+      opacity: 0.6;
+      transition: opacity var(--transition);
+    }
+
+    /* Hover: the dot fills in and glows */
+    .timeline-item:hover::before {
+      background: var(--accent);
+      box-shadow: 0 0 0 6px var(--accent-soft), 0 0 16px rgba(56, 189, 248, 0.6);
+      transform: scale(1.1);
+    }
+
+    .timeline-item:hover::after {
+      opacity: 1;
+    }
+
+    [data-theme="light"] .timeline::before {
+      background: linear-gradient(to bottom, var(--accent), rgba(2, 132, 199, 0.3) 35%, var(--border) 75%, transparent);
+    }
+
+    [data-theme="light"] .timeline-item:hover {
+      border-color: rgba(2, 132, 199, 0.45);
+      box-shadow: var(--shadow), 0 14px 32px -18px rgba(2, 132, 199, 0.4);
+    }
+
+    [data-theme="light"] .timeline-item:hover::before {
+      box-shadow: 0 0 0 6px var(--accent-soft), 0 0 14px rgba(2, 132, 199, 0.45);
+    }
+
+    @media (max-width: 820px) {
+      .timeline {
+        --line-x: 9px;
+        --dot: 16px;
+        --gutter: 30px;
+      }
+    }
+
+    .timeline-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-meta h3 {
+      flex: 1;
+      min-width: 0;
+      font-size: var(--fs-card);
+      font-weight: 600;
+    }
+
+    /* Date stays pinned to the right; long titles wrap instead of pushing it down */
+    .timeline-date {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: var(--fs-label);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* On narrow screens, stack the date under the title */
+    @media (max-width: 820px) {
+      .timeline-meta {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+
+    .timeline-org {
+      font-size: var(--fs-ui);
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .timeline-item ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: var(--fs-ui);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Contact - call-to-action panel: headline on the left, contact cards on the right */
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(32px, 4vw, 64px);
+      align-items: start; /* heading lines up with the top of the email card */
+      padding: clamp(28px, 4vw, 60px);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.12), transparent 45%),
+        var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-title {
+      font-size: var(--fs-heading);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .contact-title span {
+      color: var(--accent);
+    }
+
+    .contact-intro p {
+      color: var(--muted);
+      font-size: var(--fs-body);
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+
+    .contact-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: var(--fs-small);
+      font-weight: 500;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    a.contact-card:hover,
+    .contact-card--email:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px -14px rgba(56, 189, 248, 0.45);
+    }
+
+    .contact-card--email {
+      grid-column: 1 / -1;
+      padding: 22px 24px;
+    }
+
+    .contact-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .contact-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .contact-card-text {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .contact-label {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    .contact-value {
+      font-weight: 600;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+
+    .contact-card--email .contact-value {
+      font-size: var(--fs-lead);
+    }
+
+    .contact-arrow {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 1.1rem;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    a.contact-card:hover .contact-arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    .contact-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn,
+    .send-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: var(--fs-small);
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+    }
+
+    [data-theme="light"] .copy-btn {
+      background: rgba(2, 132, 199, 0.14);
+    }
+
+    .copy-btn:hover {
+      background: rgba(56, 189, 248, 0.26);
+    }
+
+    [data-theme="light"] .copy-btn:hover {
+      background: rgba(2, 132, 199, 0.22);
+    }
+
+    .send-btn {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .send-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    [data-theme="light"] .send-btn {
+      color: #ffffff;
+    }
+
+    @media (max-width: 1140px) {
+      .contact-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .contact-panel {
+        padding: 22px;
+      }
+
+      .contact-cards {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .contact-card,
+      .contact-card--email {
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .contact-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .contact-card--email {
+        flex-wrap: wrap;
+      }
+
+      .contact-card--email .contact-value {
+        font-size: var(--fs-ui);
+      }
+
+      /* Copy / Send drop to their own row, lined up with the text */
+      .contact-card--email .contact-actions {
+        margin-left: 52px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: var(--fs-small);
+    }
+
+    /* Tablet & Small Laptop Breakpoint */
+    @media (max-width: 1140px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .career-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 820px) {
+      .hero, .skills-grid, .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .skill-card h3 {
+        min-width: 0;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-alt);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        gap: 16px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-actions {
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        justify-content: space-between;
+      }
+
+      .theme-switch {
+        order: 2;
+      }
+
+      .menu-toggle {
+        order: 1;
+      }
+
+      /* Mobile menu: big, full-width rows that are easy to tap */
+      .nav-links {
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 4%;
+        box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.5);
+      }
+
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 14px;
+        border-radius: 10px;
+        font-size: var(--fs-body);
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: var(--accent-soft);
+      }
+
+      /* The highlighted row already shows the current section, so no underline here */
+      .nav-links a::after {
+        display: none;
+      }
+
+      /* Less empty space between sections on small screens */
+      section {
+        padding: 64px 0;
+      }
+
+      .section-header {
+        margin-bottom: 28px;
+      }
+    }
+
+    /* ===================== Responsive refinements ===================== */
+
+    /* Mobile */
+    @media (max-width: 820px) {
+      .container {
+        width: calc(100% - 32px); /* steady 16px side margins */
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        gap: 16px;
+      }
+
+      .skill-card,
+      .timeline-item {
+        padding: 22px 20px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-social {
+        justify-content: center;
+      }
+
+      .contact-intro p {
+        text-align: justify;
+        text-justify: inter-word;
+        text-align-last: left;
+        hyphens: none;
+      }
+
+      .contact-badge {
+        display: flex;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* Keep the hero actions side by side on phones */
+      .hero-cta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+        min-width: 0;
+        font-size: clamp(0.65rem, 3.2vw, var(--fs-ui));
+      }
+
+      .btn-primary {
+        padding: 0 50px 0 12px;
+      }
+
+      .btn-primary:hover {
+        padding: 0 12px 0 50px;
+      }
+
+      .btn-flood {
+        gap: 6px;
+        padding: 0 10px;
+      }
+
+      /* Timeline: date goes under the title instead of squeezing beside it */
+      .timeline-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+    }
+
+    /* Mobile: project filters become one row of chips you can swipe sideways
+       (only this row scrolls, never the page) */
+    @media (max-width: 820px) {
+      .section-header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .section-header .filter-bar {
+        width: 100%;
+        padding: 2px 0 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .section-header .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        scroll-snap-align: start;
+      }
+    }
+
+    /* Very small phones (320-380px) */
+    @media (max-width: 380px) {
+      .hero-cta {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+        font-size: var(--fs-ui);
+      }
+
+      .btn-primary {
+        padding: 0 64px 0 26px;
+      }
+
+      .btn-primary:hover {
+        padding: 0 26px 0 64px;
+      }
+
+      .btn-flood {
+        gap: 8px;
+        padding: 0 32px;
+      }
+
+      .contact-panel {
+        padding: 18px;
+      }
+    }
+
+    /* Touch screens: every button and link at least 44px tall (recommended finger size).
+       Only applies to touch devices, so the desktop look is unchanged. */
+    @media (pointer: coarse) {
+      .theme-switch {
+        --knob: 36px;
+      }
+
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+      }
+
+      .social-link {
+        width: 44px;
+        height: 44px;
+      }
+
+      .filter-btn,
+      .copy-btn,
+      .send-btn {
+        min-height: 44px;
+      }
+
+      /* Small text links (e.g. "GitHub ↗" on project cards): bigger tap area without moving anything */
+      .project-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 8px;
+        margin: -11px -8px;
+      }
+    }
+    /* ===================== Scroll interactions ===================== */
+
+    /* Reading-progress bar along the bottom of the header */
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      transform-origin: left;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      pointer-events: none;
+    }
+
+    header {
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    header.scrolled {
+      box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Current section highlighted in the menu */
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding-top: 75px;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        backdrop-filter: none;
+      }
+
+      .nav-actions {
+        grid-column: 3;
+        justify-self: end;
+        justify-content: flex-end;
+      }
+
+      .nav-brand {
+        display: inline-flex;
+        position: relative;
+        grid-column: 1;
+        justify-self: start;
+        align-items: center;
+        margin: -12px -18px;
+        padding: 12px 18px;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-4px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+      }
+
+      .nav-brand-logo {
+        display: grid;
+        color: var(--accent);
+        font-family: Poppins, Arial, sans-serif;
+        font-size: clamp(1.25rem, 5vw, 1.5rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 0.98;
+      }
+
+      .nav-brand-logo-top {
+        display: flex;
+        align-items: center;
+        gap: 0.18em;
+        white-space: nowrap;
+      }
+
+      .nav-brand-code {
+        color: var(--success);
+        font-size: 1.15em;
+        letter-spacing: -0.08em;
+      }
+
+      .nav-brand-logo-bottom {
+        display: block;
+      }
+
+      header.show-brand .nav-brand {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .theme-switch {
+        order: 0;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-brand:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .nav-links {
+        display: flex;
+        position: fixed;
+        top: auto;
+        left: 50%;
+        right: auto;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        height: 68px;
+        margin: 0;
+        padding: 5px 8px;
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: center;
+        gap: clamp(4px, 1.8vw, 14px);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+        backdrop-filter: blur(14px);
+        transform: translateX(-50%);
+        z-index: 1100;
+      }
+
+      .nav-links li {
+        flex: 0 0 clamp(50px, 13.85vw, 60px);
+        min-width: 0;
+      }
+
+      .nav-links .nav-home {
+        display: none;
+      }
+
+      .nav-links a {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        padding: 4px 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: clamp(8px, 2.5vw, 10px);
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+
+      .nav-links .nav-icon {
+        display: block;
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--accent);
+        background: transparent;
+      }
+
+      .nav-links a::after {
+        display: block;
+        left: 22%;
+        right: 22%;
+        bottom: 0;
+        height: 3px;
+        border-radius: 3px;
+      }
+    }
+
+    /* Content slides in every time it enters the screen, and fades out when it leaves.
+       Uses the separate `translate` property so card hover effects (`transform`) keep working. */
+    .js .reveal {
+      opacity: 0;
+      translate: 0 40px;
+      transition:
+        opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+        translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    /* Scrolling back up: things above you come down into place instead of up */
+    .js .reveal[data-from="above"] {
+      translate: 0 -40px;
+    }
+
+    .js .reveal.reveal-left {
+      translate: -48px 0;
+    }
+
+    .js .reveal.reveal-right {
+      translate: 48px 0;
+    }
+
+    .js .reveal.in {
+      opacity: 1;
+      translate: none;
+    }
+
+    /* First screen plays in on page load */
+    @keyframes heroIn {
+      from {
+        opacity: 0;
+        transform: translateY(36px);
+      }
+    }
+
+    @keyframes heroPhotoIn {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.96);
+      }
+    }
+
+    .hero {
+      overflow: hidden;
+    }
+
+    /* Content waiting to slide in from the side must not make the page scroll sideways */
+    main {
+      overflow-x: clip;
+    }
+
+    .js .hero-content > * {
+      animation: heroIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+
+    .js .hero-content > :nth-child(1) { animation-delay: 0.1s; }
+    .js .hero-content > :nth-child(2) { animation-delay: 0.2s; }
+    .js .hero-content > :nth-child(3) { animation-delay: 0.35s; }
+    .js .hero-content > :nth-child(4) { animation-delay: 0.45s; }
+    .js .hero-content > :nth-child(5) { animation-delay: 0.55s; }
+
+    .js .hero-photo {
+      animation: heroPhotoIn 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s backwards;
+    }
+
+    .hero-content,
+    .hero-photo {
+      will-change: transform;
+    }
+
+    /* Back-to-top button */
+    .to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 900;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #0b1120;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(56, 189, 248, 0.6);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.25s ease;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .to-top:hover {
+      background: var(--accent-hover);
+    }
+
+    @media (max-width: 820px) {
+      .to-top {
+        bottom: calc(90px + env(safe-area-inset-bottom));
+      }
+    }
+
+    [data-theme="light"] .to-top {
+      color: #ffffff;
+    }
+
+    /* Respect "reduce motion": show everything immediately, no movement */
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal,
+      .js .reveal.reveal-left,
+      .js .reveal.reveal-right {
+        opacity: 1;
+        translate: none;
+        transition: none;
+      }
+
+      .js .hero-content > *,
+      .js .hero-photo {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Header -->
+  <header>
+    <nav class="container nav" aria-label="Primary">
+      <a class="nav-brand" href="#home" aria-label="Keny Ventura home"><span class="nav-brand-logo" aria-hidden="true"><span class="nav-brand-logo-top"><span>Keny</span><span class="nav-brand-code">&lt;/&gt;</span></span><span class="nav-brand-logo-bottom">Ventura</span></span></a>
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-home"><a href="#home"><span>Home</span></a></li>
+        <li><a href="#about"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a></li>
+        <li><a href="#skills"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg><span>Skills</span></a></li>
+        <li><a href="#projects"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Projects</span></a></li>
+        <li><a href="#experience"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-1 8 5-2 5 2-1-8"/></svg><span>Credentials</span></a></li>
+        <li><a href="#contact"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-switch" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <span class="theme-switch-label" aria-hidden="true">
+            <span class="lbl-dark">Dark</span>
+            <span class="lbl-light">Light</span>
+          </span>
+          <span class="theme-switch-knob" aria-hidden="true">
+            <svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+            <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1.5 12h3M19.5 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main class="container" id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Computer Engineer</span>
+        <h1 tabindex="-1">Keny<br />Ventura</h1>
+        <p class="hero-tagline">TURNING IDEAS INTO WORKING SOLUTIONS</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Explore Projects<span class="btn-knob" aria-hidden="true"><svg class="btn-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+          <a href="#experience" class="btn btn-flood"><span class="btn-dot" aria-hidden="true"></span><span class="btn-label">View Experience</span><span class="btn-reveal" aria-hidden="true">View Experience<svg class="btn-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+        <div class="hero-social">
+          <a class="social-link" href="https://github.com/kentisssm" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          </a>
+          <a class="social-link" href="https://www.linkedin.com/in/kenyventura" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a class="social-link" href="mailto:keny.ventura.work@gmail.com" data-email-link aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg>
+          </a>
+          <span class="hero-status"><span class="status-dot"></span>Open to Remote and Hybrid Setup</span>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <!--
+          Change the photo here. The layout adapts automatically:
+            - transparent background (e.g. images/profile.png)  -> cut-out over a blue glow
+            - photo with a background (e.g. images/profile-bg.jpg) -> fills the right side, edges fade into the page
+          Any size or shape works (square, tall 2000×3000, wide): it's scaled to fit the first screen.
+          data-shift="-5" nudges a cut-out 5% left on larger screens; mobile stays centred.
+          Use a relative path (images/...), not C:\..., so it works once the site is online.
+        -->
+        <img id="heroPhoto" src="NoBG.png" data-shift="-5" alt="Portrait of Keny Ventura" />
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="section-header">
+        <h2 class="section-tag">ABOUT</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <!-- <strong> = highlighted words. Add or remove <strong>...</strong> to change what stands out. -->
+          <p class="about-lead">
+            I am a <strong>Bachelor of Science in Computer Engineering</strong> graduate from <strong>Bulacan State University</strong>. My technical foundation includes programming and web development skills in HTML, CSS, and Python. I also hold certifications in <strong>Networking Basics from Cisco</strong> and <strong>Cloud Computing concepts from Huawei</strong>. Alongside my IT background, I am proficient in Microsoft Office, Google Sheets, Canva, and CapCut for digital content creation and productivity. I bring a strong willingness to learn, high patience, and the ability to adapt quickly to new technical environments.
+          </p>
+          <p>
+            Beyond academics, I have hands-on professional experience as a <strong>Sound Tech and Operations specialist at Texperts</strong>, where I manage live audio mixing, event flow, and equipment safekeeping. I previously worked part-time in social media management and graphic design for the <strong>International School Counselor Association</strong>. My background also includes student leadership and volunteer service as a former <strong>Auditor for ICpEP.SE BulSU</strong> and former <strong>Vice President for External Affairs</strong> at the Volunteers' Community. Through these roles, I developed strong time management, clear communication, and the ability to perform reliably under pressure. Fluent in English and Tagalog with basic proficiency in Thai, I am ready to contribute my technical and operational talents to a dynamic team.
+          </p>
+        </div>
+
+        <!-- Quick facts (taken from the text above) -->
+        <ul class="about-facts">
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-6.82 9.5L5 13.3V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.7l-.18-.8L12 16.2 5.18 12.5Z"/></svg></span>
+            <span><span class="fact-title">BS Computer Engineering</span><span class="fact-sub">Bulacan State University</span></span>
+          </li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4Zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8Z"/></svg></span>
+            <span><span class="fact-title">Cisco &amp; Huawei Certified</span><span class="fact-sub">Networking Basics · Cloud Computing</span></span>
+          </li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5v-1a7 7 0 0 1 14 0v1h-2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9Z"/></svg></span>
+            <span><span class="fact-title">Sound Tech &amp; Operations</span><span class="fact-sub">Texperts</span></span>
+          </li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04ZM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12Zm-2.62 7 1.62-4.33L19.12 17h-3.24Z"/></svg></span>
+            <span><span class="fact-title">English · Tagalog · Thai</span><span class="fact-sub">Fluent · Fluent · Basic</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-tag">SKILLS</h2>
+      </div>
+      <div class="skills-grid">
+        <!-- 1. Technical & IT -->
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4Zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4Z"/></svg></span>
+            <h3>Technical &amp; IT Skills</h3>
+            <span class="skill-count"></span>
+          </div>
+          <div class="skill-group">
+            <h4>Programming &amp; Web Development</h4>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Python</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Networking <span class="cert-badge">Cisco Certified</span></h4>
+            <div class="tags">
+              <span class="tag">Networking Protocols</span>
+              <span class="tag">Network Communications</span>
+              <span class="tag">Internet Protocol (IP) Basics</span>
+              <span class="tag">Network Access Basics</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Cloud Computing <span class="cert-badge">Huawei Certified</span></h4>
+            <div class="tags">
+              <span class="tag">Development &amp; Basic Concepts of Cloud Computing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Audio & Multimedia -->
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5v-1a7 7 0 0 1 14 0v1h-2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9Z"/></svg></span>
+            <h3>Audio &amp; Multimedia Production</h3>
+            <span class="skill-count"></span>
+          </div>
+          <div class="skill-group">
+            <h4>Live Sound &amp; Events</h4>
+            <div class="tags">
+              <span class="tag">Live Audio Mixing</span>
+              <span class="tag">Audio Setup &amp; Testing</span>
+              <span class="tag">Live Sound Monitoring</span>
+              <span class="tag">Technical Event Operations</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Graphic Design &amp; Video Editing</h4>
+            <div class="tags">
+              <span class="tag">Canva</span>
+              <span class="tag">CapCut</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Digital Marketing</h4>
+            <div class="tags">
+              <span class="tag">Social Media Management</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Productivity & Office -->
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm2 16H8v-2h8v2Zm0-4H8v-2h8v2Zm-3-5V3.5L18.5 9H13Z"/></svg></span>
+            <h3>Productivity &amp; Office Software</h3>
+            <span class="skill-count"></span>
+          </div>
+          <div class="skill-group">
+            <h4>Microsoft Office Suite</h4>
+            <div class="tags">
+              <span class="tag">Word</span>
+              <span class="tag">Excel</span>
+              <span class="tag">PowerPoint</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Google Workspace</h4>
+            <div class="tags">
+              <span class="tag">Google Sheets</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>General</h4>
+            <div class="tags">
+              <span class="tag">Computer Literacy</span>
+              <span class="tag">Financial / Transaction Auditing &amp; Documentation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Leadership & Interpersonal (wide card) -->
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05A4.22 4.22 0 0 1 17 16.5V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg></span>
+            <h3>Leadership &amp; Interpersonal Skills</h3>
+            <span class="skill-count"></span>
+          </div>
+          <div class="skill-group">
+            <h4>Management &amp; Coordination</h4>
+            <div class="tags">
+              <span class="tag">Leadership Roles</span>
+              <span class="tag">External Partnerships &amp; Coordination</span>
+              <span class="tag">Equipment / Inventory Safekeeping</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Work Ethic &amp; Collaboration</h4>
+            <div class="tags">
+              <span class="tag">Communication</span>
+              <span class="tag">Time Management</span>
+              <span class="tag">Working Under Pressure</span>
+              <span class="tag">Adaptability</span>
+              <span class="tag">Patience</span>
+              <span class="tag">Willingness to Learn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Languages -->
+        <div class="skill-card" data-unit="languages">
+          <div class="skill-head">
+            <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04ZM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12Zm-2.62 7 1.62-4.33L19.12 17h-3.24Z"/></svg></span>
+            <h3>Languages</h3>
+            <span class="skill-count"></span>
+          </div>
+          <!-- Level meter: lvl-5 = Fluent (5 of 5 bars), lvl-2 = Basic (2 of 5). Change the class and text together. -->
+          <ul class="lang-list">
+            <li>
+              <span class="lang-name">English</span>
+              <span class="lang-level">Fluent</span>
+              <span class="lang-meter lvl-5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </li>
+            <li>
+              <span class="lang-name">Tagalog</span>
+              <span class="lang-level">Fluent</span>
+              <span class="lang-meter lvl-5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </li>
+            <li>
+              <span class="lang-name">Thai</span>
+              <span class="lang-level">Basic</span>
+              <span class="lang-meter lvl-2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-tag">PORTFOLIO</h2>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Development</button>
+          <button type="button" class="filter-btn" data-filter="volunteer" aria-pressed="false">Volunteer Work</button>
+          <button type="button" class="filter-btn" data-filter="devops" aria-pressed="false">Cloud &amp; DevOps</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="project-top">
+              <span class="project-type">Full-Stack Web</span>
+              <div class="project-links">
+                <a href="https://kentisssm.github.io/taskly/" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+            <h3>Taskly: Track Your Assignment Now</h3>
+            <p>
+              Taskly is a web-based activity and progress tracker designed to help users organize and manage tasks efficiently. The system allows admins to create activities with stages and deadlines, while users can submit their work and track completion progress.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Firebase</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="project-top">
+              <span class="project-type">Full-Stack Web</span>
+              <div class="project-links">
+                <a href="https://eronw28.github.io/WebEng_Project/" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+            <h3>Fitness Playground: Your Journey to Fitness Starts Here</h3>
+            <p>
+              Fitness Playground PH is a community-driven fitness center in Tabang, Plaridel, Bulacan, offering flexible gym passes, memberships, and expert coaching. Whether you are looking for one-on-one personal training, energetic group classes, or customized nutrition plans, it provides a supportive space to help you achieve your health and fitness goals.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express</span>
+            <span class="tag">HTML/CSS/JS</span>
+            <span class="tag">SQL</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="volunteer">
+          <div>
+            <div class="project-top">
+              <span class="project-type">Feeding Program</span>
+              <div class="project-links">
+                <a href="https://www.facebook.com/share/p/1EZgPpSE7j/" target="_blank" rel="noopener">Facebook ↗</a>
+              </div>
+            </div>
+            <h3>Project Pag-Asa</h3>
+            <p>
+              Our first Feeding Program was a success, made possible through the dedication of the volunteers of Barangay Taal Youth. As we invest in the next generation, we believe in their potential to become the future leaders of our society.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">Leadership</span>
+            <span class="tag">Communication</span>
+            <span class="tag">Event Planning</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience & Education Section - 2-Column PC Layout -->
+    <section id="experience">
+      <div class="section-header">
+        <h2 class="section-tag">CREDENTIALS</h2>
+      </div>
+
+      <div class="career-grid">
+        <!-- Left Column: Work Experience -->
+        <div>
+          <h3 class="column-title"><span class="column-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4a2 2 0 0 1 2 2v2h4a2 2 0 0 1 2 2v4H2V9a2 2 0 0 1 2-2h4V5a2 2 0 0 1 2-2Zm4 4V5h-4v2h4ZM2 15h8v2h4v-2h8v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4Z"/></svg></span>WORK EXPERIENCE</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Full Stack Developer</h3>
+                <span class="timeline-date">May 2026 – June 2026</span>
+              </div>
+              <div class="timeline-org">Agora Data Driven</div>
+              <ul>
+                <li>Developed responsive websites for local and international clients tailored to specific business needs and client requirements.</li>
+                <li>Designed user-friendly interfaces, implemented frontend and backend website functionalities, and managed application databases.</li>
+                <li>Ensured cross-device responsiveness, functional reliability, and clean code maintainability across client deliverables.</li>
+              </ul>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Audio Tech</h3>
+                <span class="timeline-date">June 2025 – May 2026</span>
+              </div>
+              <div class="timeline-org">Texperts Reinforcement Inc.</div>
+              <ul>
+                <li>Handled audio setup, testing, and live sound monitoring to ensure clear and smooth program audio.</li>
+                <li>Managed the flow, coordination, and technical needs of events to keep everything organized and on schedule.</li>
+                <li>Ensured all equipment, materials, and important items were properly secured, tracked, and returned.</li>
+              </ul>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Social Media Managing and Graphic Design</h3>
+                <span class="timeline-date">November 2023 – January 2024</span>
+              </div>
+              <div class="timeline-org">International School Counselor Association</div>
+              <ul>
+                <li>Designed visual graphics, promotional posts, and informational layouts using Canva to support online campaigns and announcements.</li>
+                <li>Managed social media pages by scheduling posts, organizing content calendars, and maintaining consistent visual branding.</li>
+                <li>Collaborated remotely to align graphic assets and digital content with organizational updates and outreach goals.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Education -->
+        <div>
+          <h3 class="column-title"><span class="column-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-6.82 9.5L5 13.3V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.7l-.18-.8L12 16.2 5.18 12.5Z"/></svg></span>EDUCATION</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Bachelor of Science in Computer Engineering</h3>
+                <span class="timeline-date">Batch 2027</span>
+              </div>
+              <div class="timeline-org">Bulacan State University</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Secondary Education SHS</h3>
+                <span class="timeline-date">Batch 2021</span>
+              </div>
+              <div class="timeline-org">College of Our Lady of Mercy of Pulilan Inc.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Secondary Education JHS</h3>
+                <span class="timeline-date">Batch 2018</span>
+              </div>
+              <div class="timeline-org">Bajet-Castillo High School</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Primary Education</h3>
+                <span class="timeline-date">Batch 2015</span>
+              </div>
+              <div class="timeline-org">Marciano Del Rosario Memorial Elementary School</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Affiliations & Volunteer Experience -->
+        <div>
+          <h3 class="column-title"><span class="column-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05A4.22 4.22 0 0 1 17 16.5V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg></span>ACADEMIC AFFILIATIONS &amp; VOLUNTEER EXPERIENCE</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>ICpEP.SE Region 3</h3>
+                <span class="timeline-date">Present</span>
+              </div>
+              <div class="timeline-org">Member</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Victory Pulilan | Every Nation Campus - Pulilan, Bulacan</h3>
+                <span class="timeline-date">2023 - 2024</span>
+              </div>
+              <div class="timeline-org">Technical and Stage Management</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Volunteers’ Community - College of Engineering</h3>
+                <span class="timeline-date">July 2022</span>
+              </div>
+              <div class="timeline-org">Former Vice President - External Affairs</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>ICpEP.SE Bulacan State University - Main Campus Malolos</h3>
+                <span class="timeline-date">June 2022</span>
+              </div>
+              <div class="timeline-org">Former Auditor</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Victory Plaridel | Every Nation Campus - Plaridel, Bulacan</h3>
+                <span class="timeline-date">2019 - 2020</span>
+              </div>
+              <div class="timeline-org">Ushering - Youth Head Coordinator</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Victory Plaridel | Every Nation Campus - Plaridel, Bulacan</h3>
+                <span class="timeline-date">2017 - 2018</span>
+              </div>
+              <div class="timeline-org">Volunteer Teacher</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div>
+          <h3 class="column-title"><span class="column-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4Zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8Z"/></svg></span>CERTIFICATIONS</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>HCIA-AI V4.0 Course</h3>
+                <span class="timeline-date">November 2025</span>
+              </div>
+              <div class="timeline-org">Huawei ICT Academy</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>HCIA-AI V4.0 Course (Columbia Training Program)</h3>
+                <span class="timeline-date">November 2025</span>
+              </div>
+              <div class="timeline-org">Huawei ICT Academy</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Overview of AI</h3>
+                <span class="timeline-date">October 2025</span>
+              </div>
+              <div class="timeline-org">Huawei ICT Academy</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>AI Basic: Overview of AI (CRA Training Program)</h3>
+                <span class="timeline-date">October 2025</span>
+              </div>
+              <div class="timeline-org">Huawei ICT Academy</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Development and Basic Concepts of Cloud Computing</h3>
+                <span class="timeline-date">May 2025</span>
+              </div>
+              <div class="timeline-org">Huawei ICT Academy</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Cloud Basics: Development and Basic Concepts (CRA Training Program)</h3>
+                <span class="timeline-date">May 2025</span>
+              </div>
+              <div class="timeline-org">Huawei ICT Academy</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-meta">
+                <h3>Networking Basics</h3>
+                <span class="timeline-date">February 2025</span>
+              </div>
+              <div class="timeline-org">CISCO Certification</div>
+              <ul>
+                <li>Networking Protocols Basics</li>
+                <li>Network Communications Basics</li>
+                <li>Internet Protocol Basics</li>
+                <li>Network Access Basics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="section-header">
+        <h2 class="section-tag">CONTACT</h2>
+      </div>
+      <div class="contact-panel">
+        <div class="contact-intro">
+          <h3 class="contact-title">Let's build something <span>together.</span></h3>
+          <p>
+            Looking for a Computer Engineer, Full-Stack Web Developer, or technical collaborator? Reach out on any of these, or copy my email.
+          </p>
+          <span class="contact-badge"><span class="status-dot"></span>Open to Remote and Hybrid Setup</span>
+        </div>
+
+        <div class="contact-cards">
+          <!-- Email: wide card with Copy and Send buttons. Change the address here; the rest of the page uses it too. -->
+          <div class="contact-card contact-card--email">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">Email</span>
+              <span class="contact-value" id="emailText">keny.ventura.work@gmail.com</span>
+            </span>
+            <span class="contact-actions">
+              <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
+              <a class="send-btn" href="#contact" data-email-link>Send ↗</a>
+            </span>
+          </div>
+
+          <a class="contact-card" href="https://github.com/kentisssm" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">Keny Ventura</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="contact-card" href="https://www.linkedin.com/in/kenyventura" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">Keny Ventura</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- TODO: replace the placeholder Facebook link (href) and the text shown under "Facebook" -->
+          <a class="contact-card" href="https://www.facebook.com/kentisssm" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07Z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">Facebook</span>
+              <span class="contact-value">Keny Ventura</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- TODO: replace the placeholder Instagram link (href) and the text shown under "Instagram" -->
+          <a class="contact-card" href="https://www.instagram.com/kentisssm" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">Instagram</span>
+              <span class="contact-value">kentisssm</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- TODO: replace "yourlineid" with your LINE ID in both the href and the text (keep the ~ in the link) -->
+          <a class="contact-card" href="https://line.me/ti/p/AGMzdY-J-c" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">LINE</span>
+              <span class="contact-value">Keny Ventura</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- TODO: replace the placeholder number in both the href (no spaces, e.g. tel:+639171234567) and the text -->
+          <a class="contact-card" href="tel:+639813831342">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2Z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">Call</span>
+              <span class="contact-value">(+63)981-383-1342</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <div class="contact-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Pulilan, Bulacan, Philippines</span>
+            </span>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.9 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82A13.9 13.9 0 0 1 12 4.04ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.03 8ZM12 19.96A13.9 13.9 0 0 1 10.09 16h3.82A13.9 13.9 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">Work setup</span>
+              <span class="contact-value">Remote / Hybrid</span>
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // Dynamic Copyright Year
+    // Hero photo: detect whether the picture has its own background or is a transparent cut-out
+    (function () {
+      const img = document.getElementById("heroPhoto");
+      const box = img.closest(".hero-photo");
+      const setMode = (hasBg) => {
+        box.classList.toggle("has-bg", hasBg);
+        box.classList.toggle("no-bg", !hasBg);
+        fit();
+      };
+
+      // Scale a cut-out photo of ANY size/shape to fit inside the photo area (like "contain"),
+      // using whole pixels so the faded edges stay crisp. Photos with a background use CSS "cover" instead.
+      // Up to this share of the photo's width may be trimmed off the sides so it can fill the full height
+      const MAX_SIDE_TRIM = 0.3;
+
+      function fit() {
+        const cutout = box.classList.contains("no-bg") && img.naturalWidth;
+        if (!cutout) {
+          img.style.width = img.style.height = img.style.left = img.style.right = img.style.objectPosition = "";
+          return;
+        }
+        const bw = box.clientWidth, bh = box.clientHeight;
+        const nw = img.naturalWidth, nh = img.naturalHeight;
+        // Fill the full height; if that makes it wider than the area, trim the sides (they fade out anyway)
+        const scale = Math.min(bh / nh, bw / (nw * (1 - MAX_SIDE_TRIM)));
+        const fullW = Math.floor(nw * scale);
+        const w = Math.min(fullW, bw);
+        img.style.width = `${w}px`;
+        img.style.height = `${Math.floor(nh * scale)}px`;
+        // Keep the mobile photo centered; use data-shift only on larger screens.
+        const shiftPercent = window.matchMedia("(max-width: 820px)").matches
+          ? 0
+          : (parseFloat(img.dataset.shift) || 0);
+        const shiftPx = (fullW * shiftPercent) / 100;
+        const overflow = fullW - w;
+        if (overflow > 0) {
+          // Photo is trimmed: nudge by choosing which part of it shows
+          const p = Math.min(1, Math.max(0, 0.5 - shiftPx / overflow));
+          img.style.objectPosition = `${(p * 100).toFixed(2)}% 100%`;
+          img.style.left = img.style.right = "";
+        } else {
+          const shift = Math.round(shiftPx);
+          img.style.objectPosition = "";
+          img.style.left = `${shift}px`;
+          img.style.right = `${-shift}px`;
+        }
+      }
+
+      new ResizeObserver(fit).observe(box);
+
+      function detect() {
+        try {
+          // Shrink the photo onto a small canvas and look at the pixels around its border
+          const size = 64;
+          const canvas = document.createElement("canvas");
+          canvas.width = canvas.height = size;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, size, size);
+          const data = ctx.getImageData(0, 0, size, size).data;
+          let clear = 0, total = 0;
+          for (let i = 0; i < size; i++) {
+            for (const [x, y] of [[i, 0], [i, size - 1], [0, i], [size - 1, i]]) {
+              total++;
+              if (data[(y * size + x) * 4 + 3] < 200) clear++;
+            }
+          }
+          // A cut-out has lots of see-through pixels on its border; a normal photo has none
+          setMode(clear / total < 0.1);
+        } catch (e) {
+          // Browsers block pixel reading when the page is opened straight from disk (file://).
+          // Fall back to the file type: JPGs can't be transparent.
+          setMode(/\.jpe?g(\?|$)/i.test(img.src));
+        }
+      }
+
+      // No photo (empty src, missing file or wrong path): hide the broken image and show its alt text
+      function showAlt() {
+        setMode(false);
+        box.classList.add("no-photo");
+        if (!box.querySelector(".hero-photo-alt")) {
+          const text = document.createElement("span");
+          text.className = "hero-photo-alt";
+          text.textContent = img.alt;
+          box.appendChild(text);
+        }
+      }
+
+      const src = (img.getAttribute("src") || "").trim();
+      if (!src) {
+        showAlt();
+      } else if (img.complete) {
+        // Already finished: loaded fine, or failed
+        img.naturalWidth ? detect() : showAlt();
+      } else {
+        img.addEventListener("load", detect);
+        img.addEventListener("error", showAlt);
+      }
+    })();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const CONTACT_EMAIL = document.getElementById("emailText").textContent.trim();
+    document.querySelectorAll("[data-email-link]").forEach((a) => (a.href = `mailto:${CONTACT_EMAIL}`));
+
+    // Dark / Light Theme Toggle (choice persists across visits)
+    const themeToggle = document.getElementById("themeToggle");
+    const htmlEl = document.documentElement;
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
+      themeColorMeta.setAttribute("content", theme === "dark" ? "#0b1120" : "#f8fafc");
+    }
+
+    applyTheme(htmlEl.getAttribute("data-theme"));
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+
+    // Mobile Navigation Toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    function setMenuOpen(open) {
+      navLinks.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuToggle.textContent = open ? "✕" : "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(!navLinks.classList.contains("open"));
+    });
+
+    // Close the mobile menu after choosing a link, or on Escape
+    navLinks.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navLinks.classList.contains("open")) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    // Project Category Filter
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-pressed", String(isActive));
+        });
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach((card) => {
+          card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
+          // Cards that were hidden never got their scroll reveal, so show them now
+          if (!card.classList.contains("hidden")) card.classList.add("in");
+        });
+      });
+    });
+
+    // One-Click Copy Email (with fallback for browsers/contexts without the Clipboard API)
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        ok ? resolve() : reject(new Error("Copy failed"));
+      });
+    }
+
+    let copyResetTimer;
+    const copyLabel = copyEmailBtn.textContent; // whatever the button says in the HTML ("Copy")
+    copyEmailBtn.addEventListener("click", () => {
+      copyText(CONTACT_EMAIL)
+        .then(() => { copyEmailBtn.textContent = "Copied!"; })
+        .catch(() => { copyEmailBtn.textContent = "Copy failed"; })
+        .finally(() => {
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => (copyEmailBtn.textContent = copyLabel), 2000);
+        });
+    });
+
+    // Skill cards: show how many skills each card lists ("9 skills", "3 languages")
+    document.querySelectorAll(".skill-card").forEach((card) => {
+      const count = card.querySelectorAll(".tag, .lang-list li").length;
+      const unit = card.dataset.unit || "skills";
+      const label = card.querySelector(".skill-count");
+      if (label && count) label.textContent = `${count} ${count === 1 ? unit.replace(/s$/, "") : unit}`;
+    });
+
+    // Skills masonry: cards go in HTML order, each into the currently shortest column.
+    // Each card spans as many 1px rows as it is tall (+ the gap below it).
+    (() => {
+      const grid = document.querySelector(".skills-grid");
+      if (!grid) return;
+      const GAP = 24;
+      const layout = () => {
+        const cards = [...grid.querySelectorAll(".skill-card")];
+        cards.forEach((card) => {
+          card.style.removeProperty("grid-column");
+          card.style.removeProperty("grid-row");
+        });
+        const cols = getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+        grid.classList.add("masonry");
+        const heights = new Array(cols).fill(0);
+        cards.forEach((c) => {
+          const col = heights.indexOf(Math.min(...heights));
+          const span = Math.ceil(c.offsetHeight + GAP);
+          c.style.gridColumn = `${col + 1}`;
+          c.style.gridRow = `${heights[col] + 1} / span ${span}`;
+          heights[col] += span;
+        });
+      };
+      layout();
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(() => requestAnimationFrame(layout));
+        ro.observe(grid);
+        grid.querySelectorAll(".skill-card").forEach((c) => ro.observe(c));
+      } else {
+        window.addEventListener("resize", layout);
+      }
+      if (document.fonts) document.fonts.ready.then(layout);
+    })();
+
+    // ===================== Scroll interactions =====================
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // 1) Reveal content as it scrolls into view (cards in a row come in one after another)
+    const revealTargets = [
+      [".section-header", ""],
+      [".about-text", "reveal-left"],
+      [".about-facts li", "reveal-right"],
+      [".skill-card", ""],
+      [".project-card", ""],
+      [".column-title", ""],
+      [".timeline-item", "reveal-left"],
+      [".contact-intro", "reveal-left"],
+      [".contact-card", ""],
+    ];
+
+    // Plays every time: in when it enters the screen, out when it leaves (scrolling down or back up)
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const el = entry.target;
+        if (entry.isIntersecting) {
+          el.classList.add("in");
+        } else {
+          // Remember which side it left from, so it comes back in from that side
+          el.dataset.from = entry.boundingClientRect.top < 0 ? "above" : "below";
+          el.classList.remove("in");
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+    if (!reduceMotion) {
+      revealTargets.forEach(([selector, direction]) => {
+        document.querySelectorAll(selector).forEach((el) => {
+          const siblings = Array.from(el.parentElement.children).filter((c) => c.matches(selector));
+          const index = Math.min(siblings.indexOf(el), 6);
+          el.classList.add("reveal");
+          if (direction) el.classList.add(direction);
+          el.style.setProperty("--reveal-delay", `${index * 90}ms`);
+          revealObserver.observe(el);
+        });
+      });
+    }
+
+    // 2) Highlight the menu link of the section you're reading:
+    //    the last section whose top has passed the upper third of the screen
+    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+    const navSections = Array.from(document.querySelectorAll("main section[id]"));
+
+    function updateActiveLink(atBottom) {
+      let current = null;
+      navSections.forEach((s) => {
+        if (s.getBoundingClientRect().top <= window.innerHeight * 0.35) current = s;
+      });
+      if (atBottom) current = navSections[navSections.length - 1];
+      navAnchors.forEach((a) => a.classList.toggle("active", !!current && a.getAttribute("href") === `#${current.id}`));
+    }
+
+    // 3) Progress bar, solid header, back-to-top button and hero parallax, updated once per frame
+    const header = document.querySelector("header");
+    const progress = document.getElementById("scrollProgress");
+    const toTop = document.getElementById("toTop");
+    const hero = document.querySelector(".hero");
+    const heroName = hero.querySelector("h1");
+    const heroContent = document.querySelector(".hero-content");
+    const heroPhotoBox = document.querySelector(".hero-photo");
+    const wideScreen = window.matchMedia("(min-width: 821px)");
+    let ticking = false;
+
+    function onScroll() {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+      header.classList.toggle("scrolled", y > 10);
+      header.classList.toggle("show-brand", heroName.getBoundingClientRect().bottom <= header.offsetHeight);
+      toTop.classList.toggle("show", y > window.innerHeight * 0.8);
+
+      // Parallax: name drifts down and fades, photo moves slower than the page
+      // (whole pixels only, to keep the photo's faded edges crisp)
+      const heroHeight = hero.offsetHeight;
+      if (!reduceMotion && wideScreen.matches) {
+        const hy = Math.min(y, heroHeight); // stop at the end of the first screen, even after a jump
+        heroContent.style.transform = `translate3d(0, ${Math.round(hy * 0.3)}px, 0)`;
+        heroContent.style.opacity = String(Math.max(1 - hy / (heroHeight * 0.75), 0));
+        heroPhotoBox.style.transform = `translate3d(0, ${Math.round(hy * 0.12)}px, 0)`;
+      } else {
+        heroContent.style.transform = heroContent.style.opacity = heroPhotoBox.style.transform = "";
+      }
+
+      updateActiveLink(y >= max - 2);
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(onScroll);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+
+    const brandLink = document.querySelector(".nav-brand");
+    brandLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (location.hash !== brandLink.hash) history.pushState(null, "", brandLink.hash);
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+
+    toTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      heroName.focus({ preventScroll: true });
+    });
+  </script>
+</body>
+</html>
